@@ -1,0 +1,1 @@
+The SMCode library is born from the synthesis of thirty years of experience acquired in the development of computer applications.

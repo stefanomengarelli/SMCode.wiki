@@ -215,7 +215,7 @@
 | `DirectoryInfo``[]` | [`FolderList`](#folderlist)(`string` _Path, `int` _FileRetries)<br>Returns DirectoryInfo array of all folders <br>            matches path or null if function fails. |
 | `bool` | [`ForceFolders`](#forcefolders)(`string` _Path, `int` _FileRetries)<br>Create folders included in file path if does not exists.<br>            Returns true if succeed. |
 | `string` | [`ForcePath`](#forcepath)(`string` _Path)<br>Return path and try to create if not exists. Return always passed path. |
-| `string` | [`Format`](#format)(`string` _String, `string` _Format)<br>Returns string formatted by format parameter wich can assume special values as<br>            if start by 0 or # will be formatted as common double value number format string; <br>            &D,&DATE for date format;<br>            $,&CUR for currency format;<br>            &CURNZ for currency format, empty if zero;<br>            !,&UPPER for uppercase format; <br>            &HM for HH:MM time format; <br>            &T, &HMS, &TIME for HH:MM:SS time format; <br>            &DT, &DATETIME form datetime format;<br>            &DU, &DURATION form duration format HHHHHH:MM:SS:ZZZ;<br>            &DUS, &DURATIONSEC form duration format HHHHHH:MM:SS;<br>            &DUM, &DURATIONMIN form duration format HHHHHH:MM;<br>            &DUMNZ form duration format HHHHHH:MM or string empty if zero;<br>            &DUC, &DURATIONCENT form duration format HHHHHH.CC;<br>            &DUD, &DURATIONDAY form duration format DDDD.CC;<br>            &LOWER for lowercase format;<br>            &CUR+ for currency more accurate format;<br>            &CUR+NZ for currency more accurate format, empty if zero;<br>            &QTY for quantity format;<br>            &QTYNZ form quantity format, empty if zero;<br>            &QTY+ for quantity more accurate format;<br>            &QTY+NZ form quantity more accurate format, empty if zero;<br>            &EU,&EUR,&EURO for euro money format; <br>            &EUNZ,&EURNZ,&EURONZ for euro money format with empty string if zero; <br>            &USD,&DOLLAR for US dollar money format; <br>            &USDNZ,&DOLLARNZ for US dollar money format with empty string if zero. |
+| `string` | [`Format`](#format)(`string` _String, `string` _Format)<br>Returns string formatted by format parameter which can assume special values as:<br>            if start by 0 or # will be formatted as common double value number format string; <br>            &D, &DATE for date format;<br>            $,&CUR for currency format;<br>            &CURNZ for currency format, empty if zero;<br>            !,&UPPER for uppercase format; <br>            &HM for HH:MM time format; <br>            &T, &HMS, &TIME for HH:MM:SS time format; <br>            &DT, &DATETIME for datetime format;<br>            &DU, &DURATION for duration format HHHHHH:MM:SS:ZZZ;<br>            &DUS, &DURATIONSEC for duration format HHHHHH:MM:SS;<br>            &DUM, &DURATIONMIN for duration format HHHHHH:MM;<br>            &DUMNZ for duration format HHHHHH:MM or string empty if zero;<br>            &DUC, &DURATIONCENT for duration format HHHHHH.CC;<br>            &DUD, &DURATIONDAY for duration format DDDD.CC;<br>            &LOWER for lowercase format;<br>            &CUR+ for currency more accurate format;<br>            &CUR+NZ for currency more accurate format, empty if zero;<br>            &QTY for quantity format;<br>            &QTYNZ for quantity format, empty if zero;<br>            &QTY+ for quantity more accurate format;<br>            &QTY+NZ for quantity more accurate format, empty if zero;<br>            &EU, &EUR, &EURO for euro money format; <br>            &EUNZ, &EURNZ, &EURONZ for euro money format with empty string if zero; <br>            &USD, &DOLLAR for US dollar money format; <br>            &USDNZ, &DOLLARNZ for US dollar money format with empty string if zero. |
 | `double` | [`Frac`](#frac)(`double` _Value)<br>Returns fractional part of double precision value. |
 | `byte``[]` | [`FromHexBytes`](#fromhexbytes)(`string` _Value)<br>Return an array of byte corresponding to hex couple of string. |
 | `string` | [`FromHexDump`](#fromhexdump)(`string` _HexDump, `string` _Password)<br>Returns string from hexdump decoded with password. |
@@ -661,14 +661,17 @@ public string CacheRead(string _Section, string _ParameterId, int _ExpirationDay
 ##### Arguments
 | Type | Name | Description |
 | --- | --- | --- |
-| `string` | _Section |   |
-| `string` | _ParameterId |   |
-| `int` | _ExpirationDays |   |
+| `string` | _Section | The section where the parameter is stored. |
+| `string` | _ParameterId | The ID of the parameter to read. |
+| `int` | _ExpirationDays | The number of days after which the cached value expires. |
 
 ##### Summary
 Return cached value of parameter with id in to section. 
             If expire is greater than zero function will return empty string
             if value is older than these days.
+
+##### Returns
+Returns the cached value as a string, or an empty string if the value is expired or not found.
 
 #### CacheWrite
 ```csharp
@@ -677,12 +680,15 @@ public bool CacheWrite(string _Section, string _ParameterId, string _Value)
 ##### Arguments
 | Type | Name | Description |
 | --- | --- | --- |
-| `string` | _Section |   |
-| `string` | _ParameterId |   |
-| `string` | _Value |   |
+| `string` | _Section | The section where the parameter will be stored. |
+| `string` | _ParameterId | The ID of the parameter to write. |
+| `string` | _Value | The value to be cached. |
 
 ##### Summary
 Write cached value of parameter with id in to section.
+
+##### Returns
+Returns true if the value was successfully written, otherwise false.
 
 #### Base64Decode
 ```csharp
@@ -1328,25 +1334,28 @@ Return string from bytes array. If encoding is UTF8 initial BOM sequence will be
 
 #### ToStr [6/16]
 ```csharp
-public string ToStr(string[] _Strings)
+public string ToStr(string[] _Strings, bool _TrimStrings, string _Separator)
 ```
 ##### Arguments
 | Type | Name | Description |
 | --- | --- | --- |
 | `string``[]` | _Strings |   |
+| `bool` | _TrimStrings |   |
+| `string` | _Separator |   |
 
 ##### Summary
-Return string with all strings in array separated by default carriage-return.
+Return string with all strings in array separated by specified string or default carriage-return.
 
 #### ToStr [7/16]
 ```csharp
-public string ToStr(List<string> _Strings, bool _TrimStrings)
+public string ToStr(List<string> _Strings, bool _TrimStrings, string _Separator)
 ```
 ##### Arguments
 | Type | Name | Description |
 | --- | --- | --- |
 | `List`&lt;`string`&gt; | _Strings |   |
 | `bool` | _TrimStrings |   |
+| `string` | _Separator |   |
 
 #### ToStr [8/16]
 ```csharp
@@ -1558,11 +1567,14 @@ public string AddCSV(string _CSV, string _Value)
 ##### Arguments
 | Type | Name | Description |
 | --- | --- | --- |
-| `string` | _CSV |   |
-| `string` | _Value |   |
+| `string` | _CSV | The existing CSV string. |
+| `string` | _Value | The value to add to the CSV string. |
 
 ##### Summary
 Return CSV string adding value.
+
+##### Returns
+The updated CSV string with the new value added.
 
 #### AddCSV [2/5]
 ```csharp
@@ -1571,12 +1583,15 @@ public string AddCSV(string _CSV, string _Value, bool _Delimiter)
 ##### Arguments
 | Type | Name | Description |
 | --- | --- | --- |
-| `string` | _CSV |   |
-| `string` | _Value |   |
-| `bool` | _Delimiter |   |
+| `string` | _CSV | The existing CSV string. |
+| `string` | _Value | The value to add to the CSV string. |
+| `bool` | _Delimiter | Whether to add delimiters around the value. |
 
 ##### Summary
 Return CSV string adding value with delimiter if specified.
+
+##### Returns
+The updated CSV string with the new value added.
 
 #### AddCSV [3/5]
 ```csharp
@@ -1585,11 +1600,14 @@ public string AddCSV(string _CSV, int _Value)
 ##### Arguments
 | Type | Name | Description |
 | --- | --- | --- |
-| `string` | _CSV |   |
-| `int` | _Value |   |
+| `string` | _CSV | The existing CSV string. |
+| `int` | _Value | The integer value to add to the CSV string. |
 
 ##### Summary
-Return CSV string adding value.
+Return CSV string adding integer value.
+
+##### Returns
+The updated CSV string with the new integer value added.
 
 #### AddCSV [4/5]
 ```csharp
@@ -1598,11 +1616,14 @@ public string AddCSV(string _CSV, double _Value)
 ##### Arguments
 | Type | Name | Description |
 | --- | --- | --- |
-| `string` | _CSV |   |
-| `double` | _Value |   |
+| `string` | _CSV | The existing CSV string. |
+| `double` | _Value | The double value to add to the CSV string. |
 
 ##### Summary
-Return CSV string adding value.
+Return CSV string adding double value.
+
+##### Returns
+The updated CSV string with the new double value added.
 
 #### AddCSV [5/5]
 ```csharp
@@ -1611,11 +1632,14 @@ public string AddCSV(string _CSV, DateTime _Value)
 ##### Arguments
 | Type | Name | Description |
 | --- | --- | --- |
-| `string` | _CSV |   |
-| `DateTime` | _Value |   |
+| `string` | _CSV | The existing CSV string. |
+| `DateTime` | _Value | The DateTime value to add to the CSV string. |
 
 ##### Summary
-Return CSV string adding value.
+Return CSV string adding DateTime value.
+
+##### Returns
+The updated CSV string with the new DateTime value added.
 
 #### ExtractCSV
 ```csharp
@@ -1640,6 +1664,9 @@ public bool SaveCSVSettings()
 ##### Summary
 Save CSV settings to default application INI file.
 
+##### Returns
+True if the settings were saved successfully, otherwise false.
+
 #### InitializeDate
 ```csharp
 public void InitializeDate()
@@ -1654,11 +1681,14 @@ public DateTime AddMonths(DateTime _DateTime, int _Months)
 ##### Arguments
 | Type | Name | Description |
 | --- | --- | --- |
-| `DateTime` | _DateTime |   |
-| `int` | _Months |   |
+| `DateTime` | _DateTime | The initial date. |
+| `int` | _Months | The number of months to add. |
 
 ##### Summary
 Return date adding months.
+
+##### Returns
+The resulting date after adding the specified number of months.
 
 #### Compare [1/2]
 ```csharp
@@ -1667,13 +1697,16 @@ public long Compare(DateTime _DateTimeA, DateTime _DateTimeB, bool _IncludeTime)
 ##### Arguments
 | Type | Name | Description |
 | --- | --- | --- |
-| `DateTime` | _DateTimeA |   |
-| `DateTime` | _DateTimeB |   |
-| `bool` | _IncludeTime |   |
+| `DateTime` | _DateTimeA | The first date to compare. |
+| `DateTime` | _DateTimeB | The second date to compare. |
+| `bool` | _IncludeTime | Whether to include time in the comparison. |
 
 ##### Summary
 Compare date including time (up to seconds) if specified and return more than zero if date A is greater than date B,
             less than zero if date B is greater than date A, zero if date A and date B are the same value.
+
+##### Returns
+A long value indicating the comparison result.
 
 #### Date [1/2]
 ```csharp
@@ -1682,6 +1715,9 @@ public DateTime Date()
 ##### Summary
 Returns current date value without time.
 
+##### Returns
+The current date with time set to 00:00:00.
+
 #### Date [2/2]
 ```csharp
 public DateTime Date(DateTime _Date)
@@ -1689,10 +1725,13 @@ public DateTime Date(DateTime _Date)
 ##### Arguments
 | Type | Name | Description |
 | --- | --- | --- |
-| `DateTime` | _Date |   |
+| `DateTime` | _Date | The date value to process. |
 
 ##### Summary
 Returns date without time of passed value.
+
+##### Returns
+The date with time set to 00:00:00.
 
 #### DayOfTheWeek
 ```csharp
@@ -1701,10 +1740,13 @@ public int DayOfTheWeek(DateTime _DateTime)
 ##### Arguments
 | Type | Name | Description |
 | --- | --- | --- |
-| `DateTime` | _DateTime |   |
+| `DateTime` | _DateTime | The date to process. |
 
 ##### Summary
 Returns day ordinal number of the week (monday=1, sunday=7, ISO 8601).
+
+##### Returns
+The ordinal number of the day in the week.
 
 #### Days
 ```csharp
@@ -1713,11 +1755,14 @@ public int Days(DateTime _FromDate, DateTime _ToDate)
 ##### Arguments
 | Type | Name | Description |
 | --- | --- | --- |
-| `DateTime` | _FromDate |   |
-| `DateTime` | _ToDate |   |
+| `DateTime` | _FromDate | The start date. |
+| `DateTime` | _ToDate | The end date. |
 
 ##### Summary
 Returns days count between dates.
+
+##### Returns
+The number of days between the two dates.
 
 #### Easter
 ```csharp
@@ -1726,10 +1771,13 @@ public DateTime Easter(int _Year)
 ##### Arguments
 | Type | Name | Description |
 | --- | --- | --- |
-| `int` | _Year |   |
+| `int` | _Year | The year to calculate Easter for. |
 
 ##### Summary
 Returns easter date of year.
+
+##### Returns
+The date of Easter for the specified year.
 
 #### FirstOfMonth
 ```csharp
@@ -1738,10 +1786,13 @@ public DateTime FirstOfMonth(DateTime _DataTime)
 ##### Arguments
 | Type | Name | Description |
 | --- | --- | --- |
-| `DateTime` | _DataTime |   |
+| `DateTime` | _DataTime | The date to process. |
 
 ##### Summary
 Returns first day of date month.
+
+##### Returns
+The first day of the month for the specified date.
 
 #### FirstOfWeek
 ```csharp
@@ -1750,10 +1801,13 @@ public DateTime FirstOfWeek(DateTime _DateTime)
 ##### Arguments
 | Type | Name | Description |
 | --- | --- | --- |
-| `DateTime` | _DateTime |   |
+| `DateTime` | _DateTime | The date to process. |
 
 ##### Summary
 Returns first day of date week.
+
+##### Returns
+The first day of the week for the specified date.
 
 #### FirstOfYear
 ```csharp
@@ -1762,10 +1816,13 @@ public DateTime FirstOfYear(DateTime _DateTime)
 ##### Arguments
 | Type | Name | Description |
 | --- | --- | --- |
-| `DateTime` | _DateTime |   |
+| `DateTime` | _DateTime | The date to process. |
 
 ##### Summary
 Returns first day of date year.
+
+##### Returns
+The first day of the year for the specified date.
 
 #### FixDate [1/2]
 ```csharp
@@ -1774,14 +1831,17 @@ public string FixDate(string _String, SMDateFormat _Format, bool _IncludeTime)
 ##### Arguments
 | Type | Name | Description |
 | --- | --- | --- |
-| `string` | _String |   |
-| [`SMDateFormat`](./smcodesystem-SMDateFormat) | _Format |   |
-| `bool` | _IncludeTime |   |
+| `string` | _String | The date string to process. |
+| [`SMDateFormat`](./smcodesystem-SMDateFormat) | _Format | The date format to use. |
+| `bool` | _IncludeTime | Whether to include time in the output. |
 
 ##### Summary
 Returns string fixed to properly represent date value with 
             format and including time as specified, or empty string if is empty 
             or represent an invalid date.
+
+##### Returns
+The formatted date string.
 
 #### FixDate [2/2]
 ```csharp
@@ -1790,11 +1850,14 @@ public string FixDate(string _String)
 ##### Arguments
 | Type | Name | Description |
 | --- | --- | --- |
-| `string` | _String |   |
+| `string` | _String | The date string to process. |
 
 ##### Summary
 Returns string fixed to properly represent date value without time, 
             or empty string if is empty or represent an invalid date.
+
+##### Returns
+The formatted date string without time.
 
 #### FixTime
 ```csharp
@@ -1803,11 +1866,14 @@ public string FixTime(string _String)
 ##### Arguments
 | Type | Name | Description |
 | --- | --- | --- |
-| `string` | _String |   |
+| `string` | _String | The time string to process. |
 
 ##### Summary
 Returns string fixed to properly represent time value,
             or empty string if is empty or represent an invalid datetime.
+
+##### Returns
+The formatted time string.
 
 #### LastOfMonth
 ```csharp
@@ -1816,10 +1882,13 @@ public DateTime LastOfMonth(DateTime _DateValue)
 ##### Arguments
 | Type | Name | Description |
 | --- | --- | --- |
-| `DateTime` | _DateValue |   |
+| `DateTime` | _DateValue | The date to process. |
 
 ##### Summary
 Returns the date of last day of date month.
+
+##### Returns
+The last day of the month for the specified date.
 
 #### LastOfWeek
 ```csharp
@@ -1828,10 +1897,13 @@ public DateTime LastOfWeek(DateTime _DateValue)
 ##### Arguments
 | Type | Name | Description |
 | --- | --- | --- |
-| `DateTime` | _DateValue |   |
+| `DateTime` | _DateValue | The date to process. |
 
 ##### Summary
 Returns the last day of date week.
+
+##### Returns
+The last day of the week for the specified date.
 
 #### LastOfYear
 ```csharp
@@ -1840,10 +1912,13 @@ public DateTime LastOfYear(DateTime _DateValue)
 ##### Arguments
 | Type | Name | Description |
 | --- | --- | --- |
-| `DateTime` | _DateValue |   |
+| `DateTime` | _DateValue | The date to process. |
 
 ##### Summary
 Returns the last day of date year.
+
+##### Returns
+The last day of the year for the specified date.
 
 #### LeapYear
 ```csharp
@@ -1852,10 +1927,13 @@ public bool LeapYear(int _Year)
 ##### Arguments
 | Type | Name | Description |
 | --- | --- | --- |
-| `int` | _Year |   |
+| `int` | _Year | The year to check. |
 
 ##### Summary
 Returns true if year is a leap year.
+
+##### Returns
+True if the year is a leap year, otherwise false.
 
 #### MaxDate
 ```csharp
@@ -1864,10 +1942,13 @@ public bool MaxDate(DateTime _DateTime)
 ##### Arguments
 | Type | Name | Description |
 | --- | --- | --- |
-| `DateTime` | _DateTime |   |
+| `DateTime` | _DateTime | The date to check. |
 
 ##### Summary
 Returns true if date is equal or greater than maximum value.
+
+##### Returns
+True if the date is equal or greater than the maximum value, otherwise false.
 
 #### MinDate
 ```csharp
@@ -1876,10 +1957,13 @@ public bool MinDate(DateTime _DateTime)
 ##### Arguments
 | Type | Name | Description |
 | --- | --- | --- |
-| `DateTime` | _DateTime |   |
+| `DateTime` | _DateTime | The date to check. |
 
 ##### Summary
 Returns true if date is null or minimum value.
+
+##### Returns
+True if the date is null or the minimum value, otherwise false.
 
 #### Months
 ```csharp
@@ -1888,11 +1972,14 @@ public int Months(DateTime _StartDate, DateTime _EndDate)
 ##### Arguments
 | Type | Name | Description |
 | --- | --- | --- |
-| `DateTime` | _StartDate |   |
-| `DateTime` | _EndDate |   |
+| `DateTime` | _StartDate | The start date. |
+| `DateTime` | _EndDate | The end date. |
 
 ##### Summary
 Returns months between start date and end date.
+
+##### Returns
+The number of months between the two dates.
 
 #### Now
 ```csharp
@@ -1901,6 +1988,9 @@ public DateTime Now()
 ##### Summary
 Returns current date and time value.
 
+##### Returns
+The current date and time.
+
 #### Valid
 ```csharp
 public bool Valid(DateTime _DateTime)
@@ -1908,10 +1998,13 @@ public bool Valid(DateTime _DateTime)
 ##### Arguments
 | Type | Name | Description |
 | --- | --- | --- |
-| `DateTime` | _DateTime |   |
+| `DateTime` | _DateTime | The date to check. |
 
 ##### Summary
 Returns true if date is valid (if not null and between min date value and max date value.
+
+##### Returns
+True if the date is valid, otherwise false.
 
 #### YearFit
 ```csharp
@@ -1920,10 +2013,13 @@ public int YearFit(int _Year)
 ##### Arguments
 | Type | Name | Description |
 | --- | --- | --- |
-| `int` | _Year |   |
+| `int` | _Year | The year to fit. |
 
 ##### Summary
 Returns year with 2 digit to 4 fitted to next 30 years or 70 previous year.
+
+##### Returns
+The fitted year.
 
 #### Empty [1/5]
 ```csharp
@@ -1932,10 +2028,13 @@ public bool Empty(DateTime _Value)
 ##### Arguments
 | Type | Name | Description |
 | --- | --- | --- |
-| `DateTime` | _Value |   |
+| `DateTime` | _Value | The date value to check. |
 
 ##### Summary
 Return true if date is null or empty (minimum value).
+
+##### Returns
+True if the date is null or the minimum value, otherwise false.
 
 #### Empty [2/5]
 ```csharp
@@ -1953,11 +2052,14 @@ public bool Empty(object _Value, bool _TestIfStringIsEmpty)
 ##### Arguments
 | Type | Name | Description |
 | --- | --- | --- |
-| `object` | _Value |   |
-| `bool` | _TestIfStringIsEmpty |   |
+| `object` | _Value | The object to check. |
+| `bool` | _TestIfStringIsEmpty | Whether to test if the string is empty. |
 
 ##### Summary
 Returns true if object is null.
+
+##### Returns
+True if the object is null, otherwise false.
 
 #### Empty [4/5]
 ```csharp
@@ -1966,10 +2068,13 @@ public bool Empty(string _Value)
 ##### Arguments
 | Type | Name | Description |
 | --- | --- | --- |
-| `string` | _Value |   |
+| `string` | _Value | The string to check. |
 
 ##### Summary
 Returns true if string is null, empty or contains only spaces.
+
+##### Returns
+True if the string is null, empty or contains only spaces, otherwise false.
 
 #### Empty [5/5]
 ```csharp
@@ -1978,10 +2083,13 @@ public bool Empty(string[] _Value)
 ##### Arguments
 | Type | Name | Description |
 | --- | --- | --- |
-| `string``[]` | _Value |   |
+| `string``[]` | _Value | The string array to check. |
 
 ##### Summary
 Returns true if string array is null or with no items.
+
+##### Returns
+True if the string array is null or has no items, otherwise false.
 
 #### InitializeErrors
 ```csharp
@@ -2004,8 +2112,8 @@ public void Error(string _Error, Exception _Exception)
 ##### Arguments
 | Type | Name | Description |
 | --- | --- | --- |
-| `string` | _Error |   |
-| `Exception` | _Exception |   |
+| `string` | _Error | The error message to set. |
+| `Exception` | _Exception | The exception associated with the error. |
 
 ##### Summary
 Set last error.
@@ -2017,8 +2125,8 @@ public void Error(Exception _Exception, string _Message)
 ##### Arguments
 | Type | Name | Description |
 | --- | --- | --- |
-| `Exception` | _Exception |   |
-| `string` | _Message |   |
+| `Exception` | _Exception | The exception to set. |
+| `string` | _Message | The error message to set (optional). |
 
 ##### Summary
 Set last error exception.
@@ -2030,11 +2138,14 @@ public string ErrorStr(string _Prefix, bool _IncludeException)
 ##### Arguments
 | Type | Name | Description |
 | --- | --- | --- |
-| `string` | _Prefix |   |
-| `bool` | _IncludeException |   |
+| `string` | _Prefix | The prefix to add to the error message. |
+| `bool` | _IncludeException | Whether to include the exception message. |
 
 ##### Summary
 Return error message after prefix and including exception if specified.
+
+##### Returns
+The formatted error message.
 
 #### Raise [1/2]
 ```csharp
@@ -2043,8 +2154,8 @@ public void Raise(string _ErrorMessage, bool _RaiseException)
 ##### Arguments
 | Type | Name | Description |
 | --- | --- | --- |
-| `string` | _ErrorMessage |   |
-| `bool` | _RaiseException |   |
+| `string` | _ErrorMessage | The error message to set. |
+| `bool` | _RaiseException | Whether to throw the exception. |
 
 ##### Summary
 Set last error and throw exception if specified.
@@ -2056,8 +2167,8 @@ public void Raise(Exception _Exception, bool _RaiseException)
 ##### Arguments
 | Type | Name | Description |
 | --- | --- | --- |
-| `Exception` | _Exception |   |
-| `bool` | _RaiseException |   |
+| `Exception` | _Exception | The exception to set. |
+| `bool` | _RaiseException | Whether to throw the exception. |
 
 ##### Summary
 Set last error and throw exception if specified.
@@ -2068,6 +2179,9 @@ public string StackTrace()
 ```
 ##### Summary
 Get stack trace.
+
+##### Returns
+The current stack trace.
 
 #### Find [1/3]
 ```csharp
@@ -2100,36 +2214,39 @@ public string Format(string _String, string _Format)
 ##### Arguments
 | Type | Name | Description |
 | --- | --- | --- |
-| `string` | _String |   |
-| `string` | _Format |   |
+| `string` | _String | The string to format. |
+| `string` | _Format | The format to apply. |
 
 ##### Summary
-Returns string formatted by format parameter wich can assume special values as
+Returns string formatted by format parameter which can assume special values as:
             if start by 0 or # will be formatted as common double value number format string; 
-            &D,&DATE for date format;
+            &D, &DATE for date format;
             $,&CUR for currency format;
             &CURNZ for currency format, empty if zero;
             !,&UPPER for uppercase format; 
             &HM for HH:MM time format; 
             &T, &HMS, &TIME for HH:MM:SS time format; 
-            &DT, &DATETIME form datetime format;
-            &DU, &DURATION form duration format HHHHHH:MM:SS:ZZZ;
-            &DUS, &DURATIONSEC form duration format HHHHHH:MM:SS;
-            &DUM, &DURATIONMIN form duration format HHHHHH:MM;
-            &DUMNZ form duration format HHHHHH:MM or string empty if zero;
-            &DUC, &DURATIONCENT form duration format HHHHHH.CC;
-            &DUD, &DURATIONDAY form duration format DDDD.CC;
+            &DT, &DATETIME for datetime format;
+            &DU, &DURATION for duration format HHHHHH:MM:SS:ZZZ;
+            &DUS, &DURATIONSEC for duration format HHHHHH:MM:SS;
+            &DUM, &DURATIONMIN for duration format HHHHHH:MM;
+            &DUMNZ for duration format HHHHHH:MM or string empty if zero;
+            &DUC, &DURATIONCENT for duration format HHHHHH.CC;
+            &DUD, &DURATIONDAY for duration format DDDD.CC;
             &LOWER for lowercase format;
             &CUR+ for currency more accurate format;
             &CUR+NZ for currency more accurate format, empty if zero;
             &QTY for quantity format;
-            &QTYNZ form quantity format, empty if zero;
+            &QTYNZ for quantity format, empty if zero;
             &QTY+ for quantity more accurate format;
-            &QTY+NZ form quantity more accurate format, empty if zero;
-            &EU,&EUR,&EURO for euro money format; 
-            &EUNZ,&EURNZ,&EURONZ for euro money format with empty string if zero; 
-            &USD,&DOLLAR for US dollar money format; 
-            &USDNZ,&DOLLARNZ for US dollar money format with empty string if zero.
+            &QTY+NZ for quantity more accurate format, empty if zero;
+            &EU, &EUR, &EURO for euro money format; 
+            &EUNZ, &EURNZ, &EURONZ for euro money format with empty string if zero; 
+            &USD, &DOLLAR for US dollar money format; 
+            &USDNZ, &DOLLARNZ for US dollar money format with empty string if zero.
+
+##### Returns
+The formatted string.
 
 #### HashMD5 [1/3]
 ```csharp
@@ -2138,10 +2255,13 @@ public string HashMD5(byte[] _Bytes)
 ##### Arguments
 | Type | Name | Description |
 | --- | --- | --- |
-| `byte``[]` | _Bytes |   |
+| `byte``[]` | _Bytes | The byte array to hash. |
 
 ##### Summary
 Return MD5 hash about bytes array.
+
+##### Returns
+The MD5 hash as a hexadecimal string.
 
 #### HashMD5 [2/3]
 ```csharp
@@ -2150,10 +2270,13 @@ public string HashMD5(string _Value)
 ##### Arguments
 | Type | Name | Description |
 | --- | --- | --- |
-| `string` | _Value |   |
+| `string` | _Value | The string to hash. |
 
 ##### Summary
 Return MD5 hash about string.
+
+##### Returns
+The MD5 hash as a hexadecimal string.
 
 #### HashMD5 [3/3]
 ```csharp
@@ -2162,10 +2285,13 @@ public string HashMD5(Stream _Stream)
 ##### Arguments
 | Type | Name | Description |
 | --- | --- | --- |
-| `Stream` | _Stream |   |
+| `Stream` | _Stream | The stream to hash. |
 
 ##### Summary
 Return MD5 hash about stream.
+
+##### Returns
+The MD5 hash as a hexadecimal string.
 
 #### HashMD5File
 ```csharp
@@ -2174,11 +2300,14 @@ public string HashMD5File(string _FileName, int _FileRetries)
 ##### Arguments
 | Type | Name | Description |
 | --- | --- | --- |
-| `string` | _FileName |   |
-| `int` | _FileRetries |   |
+| `string` | _FileName | The file to hash. |
+| `int` | _FileRetries | The number of retries if the file read fails (default is -1). |
 
 ##### Summary
 Return MD5 hash about file.
+
+##### Returns
+The MD5 hash as a hexadecimal string.
 
 #### HashSHA256 [1/3]
 ```csharp
@@ -2187,10 +2316,13 @@ public string HashSHA256(byte[] _Bytes)
 ##### Arguments
 | Type | Name | Description |
 | --- | --- | --- |
-| `byte``[]` | _Bytes |   |
+| `byte``[]` | _Bytes | The byte array to hash. |
 
 ##### Summary
 Return SHA256 hash about bytes array.
+
+##### Returns
+The SHA256 hash as a hexadecimal string.
 
 #### HashSHA256 [2/3]
 ```csharp
@@ -2199,10 +2331,13 @@ public string HashSHA256(string _Value)
 ##### Arguments
 | Type | Name | Description |
 | --- | --- | --- |
-| `string` | _Value |   |
+| `string` | _Value | The string to hash. |
 
 ##### Summary
 Return SHA256 hash about string.
+
+##### Returns
+The SHA256 hash as a hexadecimal string.
 
 #### HashSHA256 [3/3]
 ```csharp
@@ -2211,10 +2346,13 @@ public string HashSHA256(Stream _Stream)
 ##### Arguments
 | Type | Name | Description |
 | --- | --- | --- |
-| `Stream` | _Stream |   |
+| `Stream` | _Stream | The stream to hash. |
 
 ##### Summary
 Return SHA256 hash about stream.
+
+##### Returns
+The SHA256 hash as a hexadecimal string.
 
 #### HashSHA256File
 ```csharp
@@ -2223,11 +2361,14 @@ public string HashSHA256File(string _FileName, int _FileRetries)
 ##### Arguments
 | Type | Name | Description |
 | --- | --- | --- |
-| `string` | _FileName |   |
-| `int` | _FileRetries |   |
+| `string` | _FileName | The file to hash. |
+| `int` | _FileRetries | The number of retries if the file read fails (default is -1). |
 
 ##### Summary
 Return SHA256 hash about file.
+
+##### Returns
+The SHA256 hash as a hexadecimal string.
 
 #### DecodeHtml
 ```csharp

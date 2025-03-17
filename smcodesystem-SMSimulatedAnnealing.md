@@ -34,7 +34,7 @@ SMCode simulated annealing class.
 | Returns | Name |
 | --- | --- |
 | `void` | [`Clear`](#clear)()<br>Initialize and reset properties variables. |
-| `void` | [`Solve`](#solve)()<br>Initialize and reset properties variables. |
+| `void` | [`Solve`](#solve)()<br>Solve the problem using the Simulated Annealing algorithm. |
 
 ## Details
 ### Summary
@@ -61,7 +61,7 @@ Initialize and reset properties variables.
 public void Solve()
 ```
 ##### Summary
-Initialize and reset properties variables.
+Solve the problem using the Simulated Annealing algorithm.
 
 ### Properties
 #### Alpha

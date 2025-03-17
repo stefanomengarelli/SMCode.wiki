@@ -514,5 +514,3 @@ public static string SqlSuffix { get; set; }
 ```
 ##### Summary
 Specifies database alias name to use.
-
-*Generated with* [*ModularDoc*](https://github.com/hailstorm75/ModularDoc)

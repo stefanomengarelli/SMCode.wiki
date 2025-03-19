@@ -1,0 +1,8 @@
+# SMSimulatedAnnealing Class Documentation
+
+## Overview
+
+The `SMSimulatedAnnealing` class is part of the `SMCodeSystem` namespace and implements the Simulated Annealing algorithm. This class is designed to solve optimization problems by iteratively improving a solution based on a probabilistic approach.
+
+## Class Definition
+

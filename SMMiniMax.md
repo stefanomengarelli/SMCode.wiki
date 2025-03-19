@@ -80,5 +80,3 @@ The `SMMiniMax` class implements the Minimax and Negamax algorithms, which are c
 
 ### `Exception`
 - **Description:** Thrown when the maximum number of iterations is reached during the execution of the Minimax or Negamax algorithms.
-
-## Usage Example

@@ -7,31 +7,18 @@ Conceived as the central core of a series of libraries to support rapid applicat
 ## Features
 
 * **High Performance**: Fully optimized for .NET 8+.
-* **DI-Ready**: Native integration with Microsoft.Extensions.DependencyInjection.
-* **Extensible**: Built on flexible interfaces for easy mocking and testing.
 
 ---
 
 ## Documentation Navigation
 * [Installation Guide](docs/installation.md)
 * [Quickstart Guide](docs/quickstart.md)
-* [Configuration & DI Setup](docs/guides/configuration.md)
-
----
-
-## Architecture
-
-```mermaid
-flowchart LR
-    A[Application] --> B[FastCache]
-    B --> C[Memory Cache]
-    B --> D[Redis]
-```
+* [Configuration & Setup](docs/guides/configuration.md)
 
 ---
 
 ## NuGet Packages
 
 ```bash
-dotnet add package FastCache.NET
+dotnet add package SMCode
 ```

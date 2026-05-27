@@ -6,25 +6,20 @@ Conceived as the central core of a series of libraries to support rapid applicat
 
 ## Features
 
-- Memory Cache
-- Redis Cache
-- Supporto async
-- Configurazione fluida
-- Compatibile .NET 6/7/8
+* **High Performance**: Fully optimized for .NET 8+.
+* **DI-Ready**: Native integration with Microsoft.Extensions.DependencyInjection.
+* **Extensible**: Built on flexible interfaces for easy mocking and testing.
 
 ---
 
-## Documentazione
-
-- [Installazione](installation.md)
-- [Quick Start](getting-started.md)
-- [Configurazione](configuration.md)
-- [Esempi](examples.md)
-- [FAQ](faq.md)
+## Documentation Navigation
+* [Installation Guide](docs/installation.md)
+* [Quickstart Guide](docs/quickstart.md)
+* [Configuration & DI Setup](docs/guides/configuration.md)
 
 ---
 
-## Architettura
+## Architecture
 
 ```mermaid
 flowchart LR
@@ -35,7 +30,7 @@ flowchart LR
 
 ---
 
-## Pacchetti NuGet
+## NuGet Packages
 
 ```bash
 dotnet add package FastCache.NET

@@ -7,6 +7,8 @@ Conceived as the central core of a series of libraries to support rapid applicat
 ## Features
 
 * **High Performance**: Fully optimized for .NET 8+.
+* **RAD Support**: Provides a comprehensive set of utilities for rapid application development.
+* **Data Access**: Simplifies database interactions with built-in data processing functions.
 
 ---
 
